@@ -1,0 +1,277 @@
+@import url("https://fontlibrary.org/face/tex-gyre-adventor");
+@import url("https://fonts.cdnfonts.com/css/altform"); /* TODO : Fix? */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Components using Tailwind font tokens */
+/* If possible, change the imports at the top to include ?display=swap:
+  @import url("https://fontlibrary.org/face/tex-gyre-adventor?display=swap");
+  @import url("https://fonts.cdnfonts.com/css/altform?display=swap");
+*/
+
+/* Fallback: ensure any locally-available fonts use swap (self-hosted fonts can be defined here too) */
+@layer base {
+  @font-face {
+   font-family: "Altform";
+   font-style: normal;
+   font-weight: 100 900;
+   font-display: swap;
+   src: local("Altform");
+  }
+  @font-face {
+   font-family: "TexGyreAdventor";
+   font-style: normal;
+   font-weight: 100 900;
+   font-display: swap;
+   src: local("Tex Gyre Adventor"), local("TexGyreAdventor");
+  }
+}
+
+:root {
+  /* Use Altform for sans text and Tex Gyre Adventor for headings/display */
+  --font-sans: "Altform", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+  --font-heading: "TexGyreAdventor", "Tex Gyre Adventor", Arial, sans-serif;
+  --font-display: "TexGyreAdventor", "Tex Gyre Adventor", Arial, sans-serif;
+}
+
+/* Map utilities used in components to the imported font families */
+@layer utilities {
+  .font-heading { font-family: var(--font-heading); }
+  .font-display { font-family: var(--font-display); }
+}
+
+/* Set base typography */
+body { font-family: var(--font-sans); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
+
+@layer components {
+  .btn-primary,
+  .btn-accent,
+  .btn-white {
+    @apply relative inline-flex items-center justify-center gap-2
+           font-heading font-bold tracking-tight px-7 py-3 rounded-full w-fit
+           transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 isolate; /* <-- isolate */
+  }
+
+  /* PRIMARY */
+  .btn-primary {
+    @apply bg-primary-700 border border-primary-700/30 text-white overflow-hidden;
+  }
+  .btn-primary::before {
+    content: "";
+    @apply absolute inset-0 rounded-full bg-primary-200;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms ease;
+    z-index: -1; /* <-- behind content */
+  }
+  .btn-primary:hover::before {
+    transform: scaleX(1);
+  }
+  .btn-primary:hover {
+    @apply text-primary-800 shadow-lg;
+  }
+  .btn-primary svg {
+    @apply transition-transform duration-300;
+  }
+  .btn-primary:hover svg {
+    transform: translateX(2px);
+  }
+
+  /* ACCENT */
+  .btn-accent {
+    @apply border border-accent-300/40 text-primary-700 overflow-hidden;
+  }
+  .btn-accent::before {
+    content: "";
+    @apply absolute inset-0 rounded-full bg-accent-500;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms ease;
+    z-index: -1; /* <-- */
+  }
+  .btn-accent:hover::before {
+    transform: scaleX(1);
+  }
+  .btn-accent:hover {
+    @apply text-muted-900 shadow-lg;
+  }
+  .btn-accent svg {
+    @apply transition-transform duration-300;
+  }
+  .btn-accent:hover svg {
+    transform: translateX(2px);
+  }
+
+  /* WHITE */
+  .btn-white {
+    @apply border border-accent-200 text-accent-200 bg-transparent font-display overflow-hidden;
+  }
+  .btn-white::before {
+    content: "";
+    @apply absolute inset-0 rounded-full bg-muted-200;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms ease;
+    z-index: -1; /* <-- */
+  }
+  .btn-white:hover::before {
+    transform: scaleX(1);
+  }
+  .btn-white:hover {
+    @apply text-primary-900 shadow-lg;
+  }
+  .btn-white svg {
+    @apply transition-transform duration-300;
+  }
+  .btn-white:hover svg {
+    transform: translateX(2px);
+  }
+
+  /* Keep your animation helper, but modernize the fill sweep to match */
+  .btn-animate {
+    @apply relative overflow-hidden transition-all duration-300;
+  }
+  .btn-animate::before {
+    content: "";
+    @apply absolute inset-0 bg-white/10;
+    transform: translateX(-100%);
+    transition: transform 400ms ease;
+    z-index: 0;
+  }
+  .btn-animate:hover::before {
+    transform: translateX(0%);
+  }
+
+  .paragraph {
+    @apply text-gray-600 lg:text-base leading-loose font-sans;
+  }
+
+  .tooltip {
+    @apply invisible opacity-0 absolute w-[24rem] rounded-lg z-50 -top-10 left-12 shadow-md shadow-slate-800/50 bg-primary-50 text-center text-gray-800 p-6;
+  }
+
+  .has-tooltip {
+    @apply relative;
+  }
+
+  .has-tooltip:hover .tooltip {
+    @apply visible opacity-95 transition-all duration-300 top-0 cursor-help;
+  }
+
+  .section-upper {
+    @apply mx-auto mt-12 uppercase text-lg lg:text-xl lg:max-w-3xl font-sans text-center font-bold tracking-tight text-primary-600;
+  }
+
+  .section-title {
+    @apply mx-auto text-4xl lg:text-6xl lg:max-w-5xl font-heading text-center font-bold tracking-tight text-primary-950;
+  }
+
+  .section-description {
+    @apply mx-auto mb-12 text-lg max-w-3xl text-center tracking-wider text-gray-900 font-sans;
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    @apply bg-primary-100 rounded-sm opacity-20 hover:opacity-70 duration-300 ease-in-out px-8 py-9;
+  }
+}
+
+.outlined-text {
+  text-shadow:
+    -1px -1px 0 white,
+    1px -1px 0 white,
+    -1px 1px 0 white,
+    1px 1px 0 white;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+  color: rgb(1, 26, 68) !important;
+}
+
+.swiper-pagination-bullet {
+  background-color: #a1a1aa !important;
+  opacity: 0.5;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #27272a !important;
+}
+
+.swiper-slide {
+  height: auto !important;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee2 {
+  0% {
+    transform: translateX(50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+@keyframes marqueemobile {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+@keyframes marquee2mobile {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 50s linear infinite;
+}
+.animate-marquee2 {
+  animation: marquee2 50s linear infinite;
+}
+.animate-marqueemobile {
+  animation: marqueemobile 50s linear infinite;
+}
+.animate-marquee2mobile {
+  animation: marquee2mobile 50s linear infinite;
+}
+
+@layer utilities {
+  .animate-fadeInUp { @apply transition-all duration-500 opacity-0 translate-y-5; }
+  .animate-fadeInUp-active { @apply opacity-100 translate-y-0; }
+}
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+#discovery-lake-tahoe-route-section:has(.scenic-highlight-text-0:hover) .scenic-highlight-image-0,
+#discovery-lake-tahoe-route-section:has(.scenic-highlight-text-1:hover) .scenic-highlight-image-1,
+#discovery-lake-tahoe-route-section:has(.scenic-highlight-text-2:hover) .scenic-highlight-image-2,
+#discovery-lake-tahoe-route-section:has(.scenic-highlight-text-3:hover) .scenic-highlight-image-3,
+[class*="scenic-highlight-image"]:hover {
+  transform: scale(1.05);
+  /* box-shadow: 0 0 #0000, 0 0 #0000, 0 10px 15px -3px rgb(157 218 124), 0 4px 6px -4px rgb(157 218 124) */
+  box-shadow: 0 20px 25px -5px rgb(157 218 124), 0 8px 10px -6px rgb(157 218 124);
+}
+
+#discovery-lake-tahoe-route-section:has(.scenic-highlight-image-0:hover) .scenic-highlight-text-0,
+#discovery-lake-tahoe-route-section:has(.scenic-highlight-image-1:hover) .scenic-highlight-text-1,
+#discovery-lake-tahoe-route-section:has(.scenic-highlight-image-2:hover) .scenic-highlight-text-2,
+#discovery-lake-tahoe-route-section:has(.scenic-highlight-image-3:hover) .scenic-highlight-text-3,
+[class*="scenic-highlight-text"]:hover {
+  color: #c2eaac;
+}

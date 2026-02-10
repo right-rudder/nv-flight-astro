@@ -1,0 +1,43 @@
+---
+import ImageComp from "./ImageComp.astro";
+
+const { content } = Astro.props;
+---
+
+<section class="relative overflow-hidden">
+  <div
+    class="mx-auto lg:max-w-7xl px-5  lg:px-none py-12 flex flex-col lg:flex-row gap-10 lg:gap-20 items-center"
+  >
+
+    <!-- Text content -->
+    <div class="flex-1 flex justify-center flex-col gap-5">
+      <h3
+        class="max-w-2xl text-pretty text-2xl font-bold tracking-wide text-muted-700 sm:text-3xl"
+      >
+        {content.headerH1}
+      </h3>
+      <p class=" tracking-wider font-light">
+        {content.paragraph1}
+      </p>
+      <p class=" tracking-wider font-light">
+        {content.paragraph2}
+      </p>
+      {
+        content.buttons.map((button) => (
+          <a class="btn-primary inline-block w-fit" href={button.link}>
+            {button.name}
+          </a>
+        ))
+      }
+    </div>
+
+    <!-- Image with polygon effect -->
+    <div class="flex-1 relative">
+      <ImageComp
+      imagePath={content.imagePath}
+      imageAlt={content.imageAlt}
+      styles="w-full h-full object-cover shadow-lg rounded-md lg:[clip-path:polygon(0%_0%,_100%_5%,_100%_95%,_0%_100%)]"
+      />
+    </div>
+  </div>
+</section>

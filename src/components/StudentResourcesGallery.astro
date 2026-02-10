@@ -1,0 +1,68 @@
+---
+import ImageComp from "../components/ImageComp.astro";
+import { FaFileDownload } from "react-icons/fa";
+
+const { content } = Astro.props;
+---
+
+<section class="flex flex-col gap-6 px-4 bg-accent-50 pt-40 pb-16 sm:px-6 lg:px-8">
+  <div class="flex flex-col justify-center text-center sm:px-6">
+    <p class="text-md font-medium tracking-widest text-primary-700">
+      {content.subtitle}
+    </p>
+    <h2 class="mt-3 text-4xl font-bold tracking-tight uppercase text-muted-700 sm:text-5xl">
+      {content.title}
+    </h2>
+    <p class="text-md mt-3 text-muted-600">
+      {content.blurb}
+    </p>
+  </div>
+
+  <div class="flex-1 mt-8 mx-auto max-w-7xl sm:px-4 md:mt-10 md:px-8">
+    {
+      content.categories.map((category) => (
+        <div>
+          <h3 class="my-8 flex gap-2 items-center text-2xl font-bold tracking-tight text-primary-900 sm:text-3xl">
+            {category.title}
+          </h3>
+          <div class="grid gap-6 grid-cols-1 lg:grid-cols-2">
+            {category.items.map((f) => (
+              <article class="group relative overflow-hidden rounded-2xl bg-white shadow-lg transition-all duration-300 p-5 flex flex-col items-center gap-5 sm:flex-row hover:shadow-xl">
+                <div
+                  class="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  style="background: radial-gradient(90% 70% at 50% 0%, rgba(122,201,82,0.12), transparent 60%);"
+                />
+
+                <ImageComp
+                  imagePath={f.image}
+                  imageAlt={f.title}
+                  styles="max-h-48 w-auto aspect-square object-cover object-center rounded-xl shadow-lg transition-transform duration-300 ease-in-out group-hover:scale-105"
+                />
+
+                <div>
+                  <h3 class="relative z-10 text-lg font-semibold text-muted-900">{f.title}</h3>
+                  <p class="relative z-10 mt-2 text-md leading-6 text-muted-600">{f.description}</p>
+
+                  <div class="relative z-10 mt-4 text-md font-medium text-primary-700">
+                    <a
+                      href={f.link}
+                      target="_blank"
+                      class="relative inline-flex items-center justify-center gap-2 font-heading font-bold tracking-tight px-4 py-1 rounded-full w-fit transition-all duration-300 isolate bg-primary-700 border border-primary-700/30 text-white overflow-hidden before:absolute before:inset-0 before:rounded-full before:bg-primary-200 before:scale-x-0 before:origin-left before:transition-all before:duration-300 before:ease-in-out before:-z-10 hover:before:scale-x-100 hover:text-primary-800 hover:shadow-lg"
+                    >
+                      <FaFileDownload className="size-4" />
+                      Download
+                    </a>
+                  </div>
+                </div>
+
+                <div class="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-muted-200 transition-colors duration-300 group-hover:ring-accent-500" />
+
+                <div class="pointer-events-none absolute -bottom-10 left-1/2 h-24 w-11/12 -translate-x-1/2 rounded-[50%] bg-muted-900/5 blur-2xl transition-opacity duration-300 group-hover:opacity-80" />
+              </article>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

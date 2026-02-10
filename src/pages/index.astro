@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeaderScreen from "../components/HeaderScreen.astro";
+import ProgramSwiper from "../components/ProgramSwiper.astro";
+import CTAColor from "../components/CTAColor.astro";
+import Testimonials from "../components/Testimonials.astro";
+import programsSwiper from "../data/programSwiper";
+import homePage from "../data/homePage";
+import flyWithUsCTA from "../data/fly-with-us-cta";
+import FAQs from "../components/FAQs";
+import { GeneralFAQs } from "../data/general-faqs";
+import CTAWhyUs from "../components/CTAWhyUs.astro";
+import BlogFeed from "../components/BlogFeed.astro";
+
+const { data } = homePage;
+
+// Enhanced SEO keywords for homepage
+const customKeywords = [
+  "best flight school Reno",
+  "pilot training Nevada",
+  "learn to fly aircraft",
+  "certified flight instructors",
+];
+---
+
+<BaseLayout
+  siteTitle={data.pageTitle}
+  siteDescription={data.pageDescription}
+  keywords={data.pageKeywords}
+  customKeywords={customKeywords}
+  showBreadcrumbs={false}
+  pageType="homepage"
+  includeOrganizationSchema={true}
+  includeServiceSchema={true}
+  includeCourseSchema={true}
+  enableKeywordOptimization={true}
+  enableAdvancedTitleStrategy={false}
+>
+
+  <!-- HEADER -->
+  <HeaderScreen content={data.header} />
+
+  <CTAWhyUs />
+  <ProgramSwiper content={programsSwiper} />
+  <!--<ProgramsCarousel dataPrograms={programs} client:visible/> -->
+  <Testimonials content={data.testimonials} />
+  <BlogFeed data={data.blogfeed} />
+  <CTAColor content={flyWithUsCTA} />
+  <FAQs faqs={GeneralFAQs} type="General" client:visible />
+
+  <script src="../scripts/creativeSwiper.js"></script>
+</BaseLayout>

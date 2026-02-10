@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import becomePilotData from "../data/becomePilotData";
+import CTAWhyUs2 from "../components/CTAWhyUs2.astro";
+import CTAPodcast from "../components/CTAPodcast.astro";
+import BecomePilotSteps from "../components/BecomePilotSteps.astro";
+import SingleTestimony from "../components/SingleTestimony.astro";
+import flyWithUsCTA from "../data/fly-with-us-cta";
+import CTAColor from "../components/CTAColor.astro";
+import StepsAccordion from "../components/StepsAccordion.jsx";
+import HeaderSmall from "../components/HeaderSmall.astro";
+---
+
+<BaseLayout
+  siteTitle={becomePilotData.pageTitle}
+  siteDescription={becomePilotData.pageDescription}
+  keywords={becomePilotData.pageKeywords}
+  showBreadcrumbs={false}
+  pageType="programs"
+  includeOrganizationSchema={true}
+  includeServiceSchema={true}
+  includeCourseSchema={true}
+  enableKeywordOptimization={true}
+  enableAdvancedTitleStrategy={false}
+>
+  <!-- HEADER -->
+  <HeaderSmall content={becomePilotData.header} />
+  <CTAWhyUs2 content={becomePilotData.cta} />
+  <BecomePilotSteps content={becomePilotData.steps} />
+  <StepsAccordion content={becomePilotData?.roadmapItems} client:visible />
+  <CTAColor content={flyWithUsCTA} />
+  <SingleTestimony />
+
+  <CTAPodcast />
+</BaseLayout>

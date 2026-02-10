@@ -1,0 +1,108 @@
+---
+import ImageComp from "./ImageComp.astro";
+
+const { flightData } = Astro.props;
+---
+
+<section
+  id="discovery-lake-tahoe-route-section"
+  class="relative bg-gradient-to-b from-muted-900 to-muted-700 text-white"
+>
+  <div class="max-w-[1920px] relative mx-auto flex flex-col items-center xl:mb-64 xl:items-stretch xl:flex-row">
+    <div
+      class="max-w-7xl mx-auto text-center py-8 px-4 flex-[2] flex flex-col items-center justify-center sm:px-8 xl:px-32"
+    >
+      <p class="text-primary-500 font-bold tracking-wide uppercase text-3xl md:text-4xl">
+        {flightData.price}
+      </p>
+
+      <h2 class="text-4xl font-bold mt-2 md:text-5xl">
+        {flightData.title}
+      </h2>
+
+      <p class="text-muted-200 mt-8 text-lg">{flightData.description}</p>
+
+      <a
+        href={flightData.cta.link}
+        class="inline-flex justify-center items-center rounded-xl bg-primary-700 px-4 py-3 text-white font-semibold transition text-lg mt-8 hover:bg-primary-600"
+      >
+        {flightData.cta.text}
+      </a>
+
+      <div class="mt-8 p-4 grid grid-cols-1 text-left sm:gap-4 sm:grid-cols-2">
+        <div>
+          <p class="text-primary-400 ml-7 font-medium mt-3">Features</p>
+          {
+            flightData.features.map((item) => (
+              <div class="flex items-start gap-2 mt-3">
+                <svg
+                  class="h-5 w-5 text-primary-500 mt-0.5 flex-shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{item}</span>
+              </div>
+            ))
+          }
+        </div>
+        <div>
+          <p class="text-primary-400 ml-7 font-medium mt-3">Scenic Highlights</p>
+          {
+            flightData.scenicHighlights.map((item, index) => (
+              <div
+                class={`flex items-start gap-2 mt-3 transition-all duration-300 ease-in-out scenic-highlight-text-${index}`}
+              >
+                <svg
+                  class="h-5 w-5 text-primary-500 mt-0.5 flex-shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{item}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-1 relative w-full flex md:w-auto">
+      <div class="bg-primary-500 rounded-l-xl top-8 -left-8 right-full bottom-0 absolute hidden md:block xl:hidden">
+      </div>
+      <div class="bg-primary-500 rounded-r-xl top-8 left-full -right-8 bottom-0 absolute hidden md:block xl:hidden">
+      </div>
+      <ImageComp
+        imagePath={flightData.flightImage.src}
+        imageAlt={flightData.flightImage.alt}
+        quality={100}
+        styles="object-cover object-contain transition-all duration-300 h-auto ml-auto flex-1 md:rounded-t-xl xl:rounded-none xl:h-full"
+      />
+    </div>
+
+    <div
+      class="static -bottom-64 left-0 right-0 p-4 flex flex-wrap gap-4 justify-center xl:absolute xl:justify-around xl:flex-nowrap xl:gap-0"
+    >
+      {
+        flightData.scenicHighlightsImages.map((item, index) => (
+          <div class="relative w-full md:w-[45%] xl:w-[22.5%]">
+            <ImageComp
+              imagePath={item.src}
+              imageAlt={item.alt}
+              styles={`w-full rounded-md trainsition-all duration-300 ease-in-out object-cover object-center scenic-highlight-image-${index} md:h-48 xl:h-full xl:shadow-lg xl:shadow-primary-300/60`}
+            />
+            <div class="absolute bottom-2 right-2 left-2 p-2 rounded-md bg-muted-400/60 backdrop-blur-sm text-center font-bold xl:hidden">
+              <p>{item.alt}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

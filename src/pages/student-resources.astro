@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import studentResourcesData from "../data/studentResources";
+import StudentResourcesGallery from "../components/StudentResourcesGallery.astro";
+---
+
+<BaseLayout
+  siteTitle={studentResourcesData.pageTitle}
+  siteDescription={studentResourcesData.pageDescription}
+  keywords={studentResourcesData.pageKeywords}
+  showBreadcrumbs={false}
+  pageType="programs"
+  includeOrganizationSchema={true}
+  includeServiceSchema={true}
+  includeCourseSchema={true}
+  enableKeywordOptimization={true}
+  enableAdvancedTitleStrategy={false}>
+  <StudentResourcesGallery content={studentResourcesData.docs} />
+</BaseLayout>

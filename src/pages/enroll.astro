@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import programsSwiper from "../data/programSwiper";
+import enrollInfo from "../data/enroll-info";
+import ProgramSwiper from "../components/ProgramSwiper.astro";
+import EnrollForm from "../components/EnrollForm.astro";
+import HeaderSmall from "../components/HeaderSmall.astro";
+
+const { data } = enrollInfo;
+---
+
+<BaseLayout
+  siteTitle={data.pageTitle}
+  siteDescription={data.pageDescription}
+  keywords={data.pageKeywords}
+  pageType="contact"
+  showBreadcrumbs={false}
+  includeOrganizationSchema={true}
+  includeServiceSchema={true}
+  includeCourseSchema={true}
+  enableKeywordOptimization={false}
+>
+  <HeaderSmall content={data.header} />
+  <ProgramSwiper content={programsSwiper} />
+  <EnrollForm />
+  <script src="../scripts/creativeSwiper.js"></script>
+</BaseLayout>
